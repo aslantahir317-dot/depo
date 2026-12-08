@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101426">
 <meta name="description" content="Telefon ve bilgisayar için çevrimdışı yaratıcı çalışma alanı.">
-<link rel="manifest" href="manifest.webmanifest">
 <title>Çalışma Alanı</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#131b31;--panel2:#1a2540;--line:#293654;--text:#edf2ff;--muted:#9eaccb;--accent:#8b7cff;--cyan:#4bd5d0;--danger:#ff7188}
@@ -88,7 +87,6 @@ $('#playBtn').onclick=()=>{playing=true;selected=null;render();const copy=inner.
 function stop(){playing=false;$('#modal').classList.remove('open');render()}
 $('#stopBtn').onclick=stop;$('#closeModal').onclick=stop;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')stop()});
 try{const raw=localStorage.getItem('creative-workspace');if(raw){const d=JSON.parse(raw);items=Array.isArray(d.items)?d.items:[];$('#projectName').value=d.name||'Yeni Projem';$('#saveStatus').textContent='Kayıt yüklendi'}}catch(e){}render();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
 })();
 </script>
